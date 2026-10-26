@@ -109,7 +109,8 @@ router.post('/:id/publish', async (req, res, next) => {
     site.status = 'published';
     site.publishedAt = site.publishedAt || new Date();
     await site.save();
-    res.json({ site, link: `${process.env.PUBLIC_BASE_URL}/for/${site.slug}` });
+    const base = process.env.PUBLIC_BASE_URL || req.get('origin') || (process.env.CLIENT_URL || '').split(',')[0];
+    res.json({ site, link: `${base.replace(/\/$/, '')}/for/${site.slug}` });
   } catch (e) { next(e); }
 });
 
